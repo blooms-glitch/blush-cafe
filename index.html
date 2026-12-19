@@ -1,0 +1,306 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blush Café - Pluto's Little Café</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:'Trebuchet MS',sans-serif;
+  background:#fff4f5;color:#704b50;
+}
+header{
+  background:#f5cbd2;text-align:center;padding:20px 10px;
+  border-bottom:4px solid #edb8c4;
+}
+header h1{font-family:Georgia,serif;font-size:30px;color:#8c4658}
+header p{font-size:13px;margin-top:5px}
+.stats{
+  display:flex;justify-content:center;gap:12px;
+  padding:13px;flex-wrap:wrap;
+}
+.stat{
+  background:white;padding:9px 15px;border-radius:20px;
+  box-shadow:0 3px 10px #e8c9ce;font-weight:bold;
+}
+main{max-width:900px;margin:auto;padding:12px}
+.panel{
+  background:white;border-radius:22px;padding:18px;
+  margin-bottom:16px;box-shadow:0 4px 15px #e9cdd1;
+}
+h2{font-family:Georgia,serif;color:#a35b6d;margin-bottom:12px}
+.character{
+  display:flex;align-items:center;justify-content:center;
+  gap:18px;flex-wrap:wrap;text-align:center;
+}
+.pluto{font-size:90px;line-height:1.2}
+.pluto-name{font-family:Georgia,serif;font-size:23px;color:#a34d65}
+.speech{
+  background:#fff0f3;border-radius:18px;padding:14px;
+  max-width:300px;line-height:1.5;
+}
+.menu{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:10px;
+}
+.food{
+  background:#fff7f7;border:2px solid #f5dce0;
+  border-radius:16px;padding:12px;text-align:center;
+}
+.food .emoji{font-size:35px}
+.food h3{font-size:14px;margin:5px 0}
+.food p{font-size:12px;color:#9d7078}
+button{
+  background:#c96f87;color:white;border:0;
+  padding:11px 16px;border-radius:22px;
+  font-size:14px;font-weight:bold;cursor:pointer;
+  margin:5px;transition:.2s;
+}
+button:hover{transform:scale(1.04);background:#ad526d}
+button:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.secondary{background:#d8a5ae}
+.customer{text-align:center;font-size:60px}
+.order{text-align:center;line-height:1.8}
+.progress{
+  background:#f7e1e5;border-radius:20px;height:13px;
+  overflow:hidden;margin:12px 0;
+}
+.bar{background:#c96f87;height:100%;width:0%;transition:.3s}
+.center{text-align:center}
+.upgrades{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.upgrade{
+  background:#fff5f6;padding:12px;border-radius:15px;
+  text-align:center;font-size:13px;
+}
+footer{text-align:center;padding:20px;color:#a77982;font-size:12px}
+#message{font-weight:bold;color:#a34d65;min-height:24px}
+@media(min-width:600px){
+  .menu{grid-template-columns:repeat(3,1fr)}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🌷 Blush Café 🌷</h1>
+  <p>Pluto's Little Café · A little sweetness every day ♡</p>
+</header>
+
+<div class="stats">
+  <div class="stat">🪙 Coins: <span id="coins">100</span></div>
+  <div class="stat">⭐ Stars: <span id="stars">0</span></div>
+  <div class="stat">🍰 Served: <span id="served">0</span></div>
+</div>
+
+<main>
+
+<section class="panel">
+  <div class="character">
+    <div>
+      <div class="pluto">👩🏻‍🍳</div>
+      <div class="pluto-name">♡ Pluto ♡</div>
+      <small>Your little café owner</small>
+    </div>
+    <div class="speech">
+      <strong>Hi! I'm Pluto! 🎀</strong>
+      <p>Welcome to my café! Let's make something delicious today!</p>
+    </div>
+  </div>
+</section>
+
+<section class="panel center">
+  <h2>☕ Customer Corner</h2>
+  <div class="customer" id="customer">🧑🏻</div>
+  <div class="order">
+    <strong id="customerName">A customer is waiting!</strong>
+    <p id="orderText">Tap the button to welcome your first customer.</p>
+  </div>
+  <button id="newCustomer" onclick="newOrder()">Welcome Customer ♡</button>
+  <p id="message"></p>
+</section>
+
+<section class="panel">
+  <h2>🍓 Our Menu</h2>
+  <div class="menu" id="menu"></div>
+</section>
+
+<section class="panel center">
+  <h2>👩🏻‍🍳 Let's Prepare!</h2>
+  <p id="cookingText">Welcome a customer to start cooking.</p>
+  <div class="progress"><div class="bar" id="bar"></div></div>
+  <p id="stepText">Your cooking progress will appear here.</p>
+  <button id="cookButton" onclick="cookStep()" disabled>Start Preparing 🍳</button>
+  <button class="secondary" onclick="serveOrder()" id="serveButton" disabled>Serve Customer ♡</button>
+</section>
+
+<section class="panel">
+  <h2>🪴 Decorate Your Café</h2>
+  <p style="font-size:13px;margin-bottom:12px">Use your coins to make your café prettier!</p>
+  <div class="upgrades">
+    <div class="upgrade">
+      🌸 Flower Vase<br>Cost: 50 coins<br>
+      <button onclick="buyUpgrade('Flower Vase',50)">Buy</button>
+    </div>
+    <div class="upgrade">
+      🪑 Pink Chairs<br>Cost: 100 coins<br>
+      <button onclick="buyUpgrade('Pink Chairs',100)">Buy</button>
+    </div>
+    <div class="upgrade">
+      🎀 Cute Curtains<br>Cost: 150 coins<br>
+      <button onclick="buyUpgrade('Cute Curtains',150)">Buy</button>
+    </div>
+    <div class="upgrade">
+      💡 Fairy Lights<br>Cost: 200 coins<br>
+      <button onclick="buyUpgrade('Fairy Lights',200)">Buy</button>
+    </div>
+  </div>
+  <p id="decorations" style="margin-top:14px;text-align:center">Your café is waiting for decorations! ♡</p>
+</section>
+
+<section class="panel center">
+  <h2>💗 Your Café Journey</h2>
+  <p>Keep serving customers to earn coins and stars!</p>
+  <p style="margin-top:10px">Every little order makes Pluto happy. ✨</p>
+  <button class="secondary" onclick="resetGame()">Restart Game</button>
+</section>
+
+</main>
+
+<footer>
+  Made with love ♡ Blush Café · Pluto's Little World
+</footer>
+
+<script>
+const foods=[
+ {name:"Chocolate Cake",emoji:"🍫",price:30},
+ {name:"Chicken Nuggets",emoji:"🍗",price:35},
+ {name:"Waffle",emoji:"🧇",price:30},
+ {name:"Fried Rice",emoji:"🍚",price:40},
+ {name:"Kunafa",emoji:"💛",price:45},
+ {name:"Coffee",emoji:"☕",price:20},
+ {name:"Boba Tea",emoji:"🧋",price:30},
+ {name:"Orange Juice",emoji:"🍊",price:20},
+ {name:"Pineapple Cheesecake",emoji:"🍍",price:40},
+ {name:"Apple Pie",emoji:"🥧",price:35},
+ {name:"White Sauce Pasta",emoji:"🍝",price:45}
+];
+
+let coins=Number(localStorage.getItem("blushCoins"))||100;
+let stars=Number(localStorage.getItem("blushStars"))||0;
+let served=Number(localStorage.getItem("blushServed"))||0;
+let decorations=JSON.parse(localStorage.getItem("blushDecorations")||"[]");
+let current=null;
+let step=0;
+let steps=["Choose the ingredients 🥣","Prepare the food 🍳","Add the finishing touch ✨","Your order is ready! 💗"];
+
+function save(){
+ localStorage.setItem("blushCoins",coins);
+ localStorage.setItem("blushStars",stars);
+ localStorage.setItem("blushServed",served);
+ localStorage.setItem("blushDecorations",JSON.stringify(decorations));
+ updateStats();
+}
+
+function updateStats(){
+ document.getElementById("coins").textContent=coins;
+ document.getElementById("stars").textContent=stars;
+ document.getElementById("served").textContent=served;
+ document.getElementById("decorations").textContent=
+ decorations.length? "Your café decorations: "+decorations.join(", ")+" 🌸":"Your café is waiting for decorations! ♡";
+}
+
+function showMenu(){
+ document.getElementById("menu").innerHTML=foods.map(f=>`
+ <div class="food">
+  <div class="emoji">${f.emoji}</div>
+  <h3>${f.name}</h3>
+  <p>Reward: ${f.price} coins</p>
+ </div>`).join("");
+}
+
+function newOrder(){
+ if(current && step<3){
+  document.getElementById("message").textContent="Finish the current order first! 💗";
+  return;
+ }
+ current=foods[Math.floor(Math.random()*foods.length)];
+ step=0;
+ document.getElementById("customer").textContent=["👩🏻","👨🏻","👧🏻","👦🏻","👩🏽","🧑🏻"][Math.floor(Math.random()*6)];
+ document.getElementById("customerName").textContent="A customer is here! ♡";
+ document.getElementById("orderText").textContent="I'd love one "+current.name+" please!";
+ document.getElementById("cookingText").textContent="Pluto is ready to make "+current.name+"!";
+ document.getElementById("bar").style.width="0%";
+ document.getElementById("stepText").textContent="Step 1 of 3";
+ document.getElementById("cookButton").disabled=false;
+ document.getElementById("serveButton").disabled=true;
+ document.getElementById("cookButton").textContent="Start Preparing 🍳";
+ document.getElementById("message").textContent="A new order! Let's cook! 🎀";
+}
+
+function cookStep(){
+ if(!current)return;
+ if(step<3){
+  document.getElementById("cookingText").textContent=steps[step];
+  step++;
+  document.getElementById("bar").style.width=(step/3*100)+"%";
+  document.getElementById("stepText").textContent="Step "+step+" of 3";
+  if(step===3){
+   document.getElementById("cookingText").textContent=current.emoji+" "+current.name+" is ready!";
+   document.getElementById("stepText").textContent="Perfect! Time to serve!";
+   document.getElementById("cookButton").disabled=true;
+   document.getElementById("serveButton").disabled=false;
+   document.getElementById("message").textContent="Beautifully prepared by Pluto! ✨";
+  }else{
+   document.getElementById("cookButton").textContent="Next Cooking Step 🍳";
+  }
+ }
+}
+
+function serveOrder(){
+ if(!current||step!==3)return;
+ coins+=current.price;
+ stars++;
+ served++;
+ document.getElementById("message").textContent="YAY! Customer loved it! +"+current.price+" coins and ⭐";
+ document.getElementById("customer").textContent="🥰";
+ document.getElementById("customerName").textContent="Thank you, Pluto!";
+ document.getElementById("orderText").textContent="That was delicious! See you again! 💗";
+ document.getElementById("cookButton").disabled=true;
+ document.getElementById("serveButton").disabled=true;
+ document.getElementById("cookButton").textContent="Order Completed!";
+ current=null;
+ save();
+}
+
+function buyUpgrade(name,cost){
+ if(decorations.includes(name)){
+  alert("You already have "+name+"! 💗");
+  return;
+ }
+ if(coins<cost){
+  alert("Not enough coins! Serve more customers first. ♡");
+  return;
+ }
+ coins-=cost;
+ decorations.push(name);
+ save();
+ alert(name+" added to your café! 🌸");
+}
+
+function resetGame(){
+ if(confirm("Are you sure you want to restart your café?")){
+  coins=100;stars=0;served=0;decorations=[];
+  current=null;step=0;
+  save();
+  location.reload();
+ }
+}
+
+showMenu();
+updateStats();
+</script>
+</body>
+</html>
